@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f4">
+  <meta name="description" content="Five control layouts for live sound and visuals. Send OSC from your iPhone or iPad over the network, or connect to a Mac by USB.">
+  <title>SpareDeckOSC — OSC controller for iPhone and iPad</title>
+  <link rel="alternate" hreflang="en" href="index.html">
+  <link rel="alternate" hreflang="ja" href="ja.html">
+  <link rel="alternate" hreflang="x-default" href="index.html">
+  <link rel="icon" href="assets/icon.png?v=fa81c34">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="gallery.js"></script>
+</head>
+<body id="top">
+  <header class="header"><div class="wrap header-inner">
+    <a class="mark" href="#top" aria-label="Back to top"><img src="assets/icon.png?v=fa81c34" width="33" height="33" alt=""></a>
+    <nav class="sections" aria-label="Page navigation"><a href="#layouts">Layouts</a><a href="#connection">Connections</a><a href="#specs">Specs</a></nav>
+    <nav class="languages" aria-label="Language"><a lang="en" hreflang="en" aria-label="English" data-language href="index.html" aria-current="page">EN</a> / <a lang="ja" hreflang="ja" data-language href="ja.html">日本語</a></nav>
+  </div></header>
+  <main class="wrap">
+    <div class="masthead"><h1>SpareDeck<span>OSC</span></h1><p>An OSC control surface <br>for iPhone and iPad.</p></div>
+    <section id="layouts" aria-label="Layouts">
+      <figure>
+        <div class="photo"><div class="instrument"><img id="mode-image" src="assets/mixer.webp" width="1920" height="883" alt="Eight colored faders and eight cue buttons" fetchpriority="high"></div></div>
+        <figcaption>
+          <div class="selector" role="group" aria-label="Choose a control layout">
+          <button type="button" data-mode="mixer" data-description="Ride eight faders and fire eight cues from the same screen." data-alt="Eight colored faders and eight cue buttons" aria-pressed="true">Mixer</button>
+          <button type="button" data-mode="faders" data-description="Adjust twelve channels side by side." data-alt="Twelve vertical channel faders" aria-pressed="false">12 faders</button>
+          <button type="button" data-mode="buttons" data-description="Trigger up to 32 cues. Each button stays on while held." data-alt="An eight-by-four grid of momentary buttons" aria-pressed="false">32 buttons</button>
+          <button type="button" data-mode="toggles" data-description="Latch up to 32 layers or effects on and off." data-alt="Thirty-two toggles with selected layers lit" aria-pressed="false">32 toggles</button>
+          <button type="button" data-mode="split" data-description="Sixteen latching toggles on the left, sixteen momentary buttons on the right." data-alt="Sixteen toggles beside sixteen momentary buttons" aria-pressed="false">Split</button>
+          </div>
+          <div class="caption"><p id="mode-description" aria-live="polite">Ride eight faders and fire eight cues from the same screen.</p><a id="full-image" href="assets/mixer.webp">Open screenshot</a></div>
+        </figcaption>
+      </figure>
+    </section>
+    <section class="sheet" id="controls"><h2>Controls</h2><dl class="data">
+        <div><dt>Labels & colors</dt><dd>Give each control a name and color so you can find the right channel during a set.</dd></div>
+        <div><dt>Fader limits</dt><dd>Jump to a channel’s maximum or minimum. Release the button or switch the toggle off to return to the previous level.</dd></div>
+        <div><dt>Presets</dt><dd>Save a layout and share it with a second device via AirDrop. On import, you can keep the receiving device’s OSC name and network settings.</dd></div>
+    </dl></section>
+    <section class="sheet" id="connection"><h2>Connections</h2><div><dl class="data">
+        <div><dt>OSC over UDP</dt><dd>Connect to the same Wi-Fi or wired network as your receiver. Set its IP address and port in SpareDeck. The receiver can also send values back to update the controls.</dd></div>
+        <div><dt>USB via Mac</dt><dd>Connect with a USB data cable and run SpareDeckOSC Bridge on the Mac. Forward OSC to your software, or select virtual MIDI output to use the controller as a MIDI input in your DAW.</dd></div>
+      </dl>
+      <details class="protocol"><summary>OSC messages</summary><p>These examples use the OSC name <code>stage</code>. Double-tap the settings control in the app to change the name and ports.</p><dl class="messages">
+        <div><dt><code>/stage/fader 1 0.75</code></dt><dd>Sent when fader 1 reaches 75%.</dd></div>
+        <div><dt><code>/stage/toggle/set 2 1</code></dt><dd>Switch toggle 2 on from the receiver.</dd></div>
+        <div><dt><code>/stage/state/get</code></dt><dd>Request the current mode and all fader and toggle values.</dd></div>
+      </dl></details>
+    </div></section>
+    <section class="sheet" id="specs"><h2>Specifications</h2><dl class="data specs">
+        <div><dt>Application</dt><dd>SpareDeckOSC. The Home Screen label is SpareDeck.</dd></div>
+        <div><dt>Devices</dt><dd>iPhone with iOS 15 or later, or iPad with iPadOS 15 or later.</dd></div>
+        <div><dt>Mac bridge</dt><dd>Intel Macs require macOS 10.13 or later. Macs with Apple silicon require macOS 11 or later. No separate Python or libusb installation is needed.</dd></div>
+        <div><dt>Pricing</dt><dd>The app, OSC over UDP and the Mac bridge are free. USB communication is planned as a one-time ¥500 purchase in Japan.</dd></div>
+        <div><dt>Downloads</dt><dd><a href="https://github.com/2bbb/SpareDeck/releases/download/bridge-v1.0-1/SpareDeckOSC-Bridge-1.0-1.dmg">Download SpareDeckOSC Bridge for Mac (notarized DMG)</a><br>The iOS app is awaiting release.</dd></div>
+    </dl></section>
+  </main>
+  <footer class="wrap"><span>SpareDeckOSC</span><a href="#top">Back to top</a></footer>
+</body>
+</html>

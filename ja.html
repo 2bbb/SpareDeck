@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f4">
+  <meta name="description" content="音響・映像の現場で使える5種類の操作面。iPhoneやiPadからネットワーク経由でOSCを送受信でき、MacとのUSB接続にも対応します。">
+  <title>SpareDeckOSC — iPhone・iPad用OSCコントローラ</title>
+  <link rel="alternate" hreflang="en" href="index.html">
+  <link rel="alternate" hreflang="ja" href="ja.html">
+  <link rel="alternate" hreflang="x-default" href="index.html">
+  <link rel="icon" href="assets/icon.png?v=fa81c34">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="gallery.js"></script>
+</head>
+<body id="top">
+  <header class="header"><div class="wrap header-inner">
+    <a class="mark" href="#top" aria-label="ページ先頭へ"><img src="assets/icon.png?v=fa81c34" width="33" height="33" alt=""></a>
+    <nav class="sections" aria-label="ページ内ナビゲーション"><a href="#layouts">操作面</a><a href="#connection">接続方法</a><a href="#specs">製品仕様</a></nav>
+    <nav class="languages" aria-label="言語"><a lang="en" hreflang="en" aria-label="English" data-language href="index.html">EN</a> / <a lang="ja" hreflang="ja" data-language href="ja.html" aria-current="page">日本語</a></nav>
+  </div></header>
+  <main class="wrap">
+    <div class="masthead"><h1>SpareDeck<span>OSC</span></h1><p>iPhone・iPad用の<br>OSCコントローラ。</p></div>
+    <section id="layouts" aria-label="操作面">
+      <figure>
+        <div class="photo"><div class="instrument"><img id="mode-image" src="assets/mixer.webp" width="1920" height="883" alt="色分けした8本のフェーダーと8個のキューボタン" fetchpriority="high"></div></div>
+        <figcaption>
+          <div class="selector" role="group" aria-label="操作面を選択">
+          <button type="button" data-mode="mixer" data-description="8本のフェーダーでレベルを調整しながら、8個のボタンでキューを出せます。" data-alt="色分けした8本のフェーダーと8個のキューボタン" aria-pressed="true">ミキサー</button>
+          <button type="button" data-mode="faders" data-description="12チャンネルのフェーダーを横一列に並べて操作できます。" data-alt="横一列に並んだ12本の縦フェーダー" aria-pressed="false">12フェーダー</button>
+          <button type="button" data-mode="buttons" data-description="8列×4段のボタン。押している間だけオンになり、離すとオフに戻ります。" data-alt="8列4段に並んだ32個のボタン" aria-pressed="false">32ボタン</button>
+          <button type="button" data-mode="toggles" data-description="32個のトグルで、レイヤーやエフェクトのオン・オフを保持できます。" data-alt="選択したレイヤーが点灯した32個のトグル" aria-pressed="false">32トグル</button>
+          <button type="button" data-mode="split" data-description="左に状態を保持する16個のトグル、右に押している間だけ反応する16個のボタンが並びます。" data-alt="左半分に16個のトグル、右半分に16個のボタン" aria-pressed="false">混在</button>
+          </div>
+          <div class="caption"><p id="mode-description" aria-live="polite">8本のフェーダーでレベルを調整しながら、8個のボタンでキューを出せます。</p><a id="full-image" href="assets/mixer.webp">画面を拡大</a></div>
+        </figcaption>
+      </figure>
+    </section>
+    <section class="sheet" id="controls"><h2>操作設定</h2><dl class="data">
+        <div><dt>名前と色</dt><dd>操作子ごとに名前と色を設定できます。曲やシーンに合わせて、担当する音や映像を見分けられます。</dd></div>
+        <div><dt>MAX / MIN</dt><dd>フェーダーを一時的に最大・最小へ。ボタンを離すかトグルをオフにすると、元の値に戻ります。</dd></div>
+        <div><dt>プリセット</dt><dd>配置や接続設定を保存し、AirDropで予備端末へ共有できます。取り込むときは、受信端末のOSC名と通信設定を維持できます。</dd></div>
+    </dl></section>
+    <section class="sheet" id="connection"><h2>接続方法</h2><div><dl class="data">
+        <div><dt>OSC over UDP</dt><dd>受信機と同じWi-Fiまたは有線LANに接続し、受信ソフトのIPアドレスとポートを指定します。受信側から値を送り返すと、操作面の表示も更新できます。</dd></div>
+        <div><dt>Mac経由のUSB接続</dt><dd>データ通信用のUSBケーブルでMacにつなぎ、SpareDeckOSC Bridgeを起動します。OSCを中継するほか、仮想MIDI出力に切り替えてDAWのMIDI入力として使えます。</dd></div>
+      </dl>
+      <details class="protocol"><summary>OSCメッセージ</summary><p>設定名を <code>stage</code> にした場合の例です。アプリ右上の設定ボタンをダブルタップすると、設定名とポートを変更できます。</p><dl class="messages">
+        <div><dt><code>/stage/fader 1 0.75</code></dt><dd>フェーダー1を75%に動かしたときの送信値。</dd></div>
+        <div><dt><code>/stage/toggle/set 2 1</code></dt><dd>受信側からトグル2をオンにする。</dd></div>
+        <div><dt><code>/stage/state/get</code></dt><dd>現在のモードと全フェーダー・トグルの値を問い合わせる。</dd></div>
+      </dl></details>
+    </div></section>
+    <section class="sheet" id="specs"><h2>製品仕様</h2><dl class="data specs">
+        <div><dt>アプリ名</dt><dd>SpareDeckOSC。ホーム画面にはSpareDeckと表示されます。</dd></div>
+        <div><dt>対応端末</dt><dd>iOS 15以降のiPhone、iPadOS 15以降のiPad。</dd></div>
+        <div><dt>Mac用Bridge</dt><dd>Intel MacはmacOS 10.13以降、Appleシリコン搭載MacはmacOS 11以降に対応。Pythonやlibusbの追加インストールは不要です。</dd></div>
+        <div><dt>利用料金</dt><dd>アプリ本体・UDP送受信・Mac用Bridgeは無料。USB送受信は日本で500円の買い切り予定です。</dd></div>
+        <div><dt>ダウンロード</dt><dd><a href="https://github.com/2bbb/SpareDeck/releases/download/bridge-v1.0-1/SpareDeckOSC-Bridge-1.0-1.dmg">Mac用SpareDeckOSC Bridgeをダウンロード（公証済みDMG）</a><br>iOSアプリは公開待ちです。</dd></div>
+    </dl></section>
+  </main>
+  <footer class="wrap"><span>SpareDeckOSC</span><a href="#top">ページ先頭へ</a></footer>
+</body>
+</html>
