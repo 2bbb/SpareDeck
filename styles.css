@@ -1,10 +1,11 @@
 :root {
-  color-scheme: light;
-  --paper: #f7f7f4;
-  --ink: #161714;
-  --muted: #535650;
-  --line: #c5c6bf;
-  --accent: #b63921;
+  color-scheme: dark;
+  --paper: #151615;
+  --ink: #dfdfd9;
+  --muted: #aeafa9;
+  --line: #363835;
+  --rule: #51534c;
+  --accent: #ed8167;
   font-family: "Helvetica Neue", Inter, Arial, "Hiragino Sans", "Yu Gothic", sans-serif;
   background: var(--paper);
   color: var(--ink);
@@ -17,7 +18,7 @@ button, summary { font: inherit; color: inherit; cursor: pointer; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .wrap { width: min(93%, 1540px); margin-inline: auto; }
 .header { background: var(--paper); position: sticky; top: 0; z-index: 5; }
-.header-inner { display: flex; align-items: center; gap: 32px; min-height: 60px; border-bottom: 1px solid var(--ink); }
+.header-inner { display: flex; align-items: center; gap: 32px; min-height: 60px; border-bottom: 1px solid var(--rule); }
 .mark img { display: block; border-radius: 5px; }
 .sections, .languages { display: flex; align-items: center; }
 .sections { gap: clamp(14px, 2.5vw, 42px); }
@@ -42,7 +43,7 @@ section[id] { scroll-margin-top: 70px; }
 .caption { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; padding-block: 17px 0; line-height: 1.55; }
 .caption a { flex-shrink: 0; font-size: .88rem; }
 #layouts { padding-bottom: clamp(44px, 6vw, 88px); }
-.sheet { display: grid; grid-template-columns: minmax(0, 32fr) minmax(0, 68fr); gap: 26px; padding-block: clamp(27px, 3.65vw, 54px); border-top: 1px solid var(--ink); }
+.sheet { display: grid; grid-template-columns: minmax(0, 32fr) minmax(0, 68fr); gap: 26px; padding-block: clamp(27px, 3.65vw, 54px); border-top: 1px solid var(--rule); }
 h2 { font-size: clamp(1.75rem, 3.3vw, 3.5rem); line-height: 1; font-weight: 500; letter-spacing: -.055em; }
 :lang(ja) h2 { font-size: clamp(1.65rem, 2.65vw, 2.65rem); line-height: 1.3; }
 .data > div { display: grid; grid-template-columns: 26% 1fr; gap: 18px; padding-block: 17px; border-top: 1px solid var(--line); }
@@ -56,7 +57,7 @@ dd, .protocol p { color: var(--muted); }
 .protocol p { margin-bottom: 10px; }
 .messages > div { margin-bottom: 14px; }
 code { font: .9rem/1.5 "IBM Plex Mono", ui-monospace, monospace; }
-footer { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--ink); padding-block: 21px 30px; font-size: .875rem; }
+footer { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--rule); padding-block: 21px 30px; font-size: .875rem; }
 footer span { font-weight: 650; }
 @media (max-width: 750px) {
   .header-inner { gap: 16px; }
