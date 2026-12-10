@@ -93,3 +93,10 @@ footer span { font-weight: 650; }
   .header a { font-size: .78rem; }
   .selector { gap: 0 10px; }
 }
+
+.policy { width: min(90%, 46rem); margin: clamp(2rem, 5vw, 5rem) auto; }
+.policy h1 { font-size: clamp(2rem, 6vw, 3.5rem); line-height: 1.2; letter-spacing: -.04em; }
+.policy time { color: var(--muted); font-size: .9rem; }
+.policy section { margin-top: 2rem; border-top: 1px solid var(--line); padding-top: 1.5rem; }
+.policy h2 { font-size: 1.4rem; line-height: 1.4; letter-spacing: -.02em; }
+.policy p { margin-top: .85rem; line-height: 1.75; overflow-wrap: anywhere; }

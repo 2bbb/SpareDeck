@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#151615">
+  <title>Privacy Policy — SpareDeckOSC</title>
+  <link rel="alternate" hreflang="en" href="privacy.html">
+  <link rel="alternate" hreflang="ja" href="privacy-ja.html">
+  <link rel="icon" href="assets/icon.png?v=fa81c34">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header"><div class="wrap header-inner">
+    <a href="index.html">SpareDeckOSC · Product page</a>
+    <a class="languages" href="privacy-ja.html" hreflang="ja" lang="ja">日本語</a>
+  </div></header>
+  <main class="policy">
+    <h1>Privacy Policy</h1>
+    <p><time datetime="2026-12-10">Effective December 10, 2026</time></p>
+    <p>SpareDeckOSC for iPhone and iPad and SpareDeckOSC Bridge for Mac let you control equipment and software you choose. Neither app requires an account. The developer does not operate a server that collects your control messages, device identifiers, presets or settings. Neither app includes advertising or third-party analytics SDKs.</p>
+    <section><h2>Where control data goes</h2>
+      <p>In UDP mode, SpareDeck sends the OSC name, control number, value or button state, and layout messages to the IP address and port in your settings. The receiver can see the sender’s network address. The app listens for feedback on the configured receive port. A state request returns the layout, fader levels and toggle states to the configured destination.</p>
+      <p>In USB mode, the connected Mac receives the routing settings and control messages. Bridge uses the USB device identifier to distinguish connected devices. It forwards OSC to the selected destination or sends MIDI notes and control changes to a virtual MIDI source on the Mac. MIDI software can see the OSC name and a suffix of the device identifier in the source name. What a receiver records or forwards depends on that receiver.</p>
+      <p>You can change the destination in Settings, quit Bridge or unplug the USB device to end the USB session. You can revoke local network access in the device’s privacy settings.</p>
+    </section>
+    <section><h2>Settings, logs and deletion</h2>
+      <p>The iOS app stores connection settings, channel labels and colors, layout and haptic preferences, presets, fader levels and toggle states on your device so they are available the next time you open it. The OSC monitor shows the most recent sent and received messages and their times. Bridge remembers your output mode on the Mac. Local system logs can include connection status, device identifiers, IP addresses, ports and errors for troubleshooting.</p>
+      <p>Delete an individual preset in Settings → Presets. To erase the iOS app’s local settings and control values, choose Delete App on the device. On the Mac, quit Bridge and remove its preference domain with <code>defaults delete net.2bit.Fader8.Bridge</code>. The operating system manages its diagnostic logs and backups separately. The developer holds no server copy of your control data to erase.</p>
+    </section>
+    <section><h2>Sharing presets</h2>
+      <p>Exporting a preset creates a JSON file containing its name, channel labels, colors, OSC name, destination addresses, ports and other layout and connection settings. You choose the location, app or recipient in the system share sheet. Import reads the file you select. Delete exported copies where you saved them. A recipient controls their copy after sharing.</p>
+    </section>
+    <section><h2>Purchases and beta testing</h2>
+      <p>Apple handles purchases and restores for the USB feature. The app uses StoreKit to verify the purchase entitlement on your device. The developer does not receive your payment card details from the app. Apple manages the purchase record, including after you delete the app. <a href="https://www.apple.com/legal/privacy/data/en/app-store/">App Store &amp; Privacy</a></p>
+      <p>If you join a TestFlight beta, Apple can share tester information, usage and crash reports, and feedback you submit with the developer to improve the app. You can stop testing in TestFlight. <a href="https://testflight.apple.com/">Apple’s TestFlight guide</a></p>
+    </section>
+    <section><h2>Contact and requests</h2>
+      <p>For privacy questions or to request deletion of information you sent to support, email ISHII 2bit at <a href="mailto:i@2bit.jp">i@2bit.jp</a>. The developer receives the email address, message and any files you choose to send and uses them to handle your request. You do not need to send a preset, device identifier or log to ask a privacy question.</p>
+    </section>
+  </main>
+</body>
+</html>

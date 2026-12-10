@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#151615">
+  <title>プライバシーポリシー — SpareDeckOSC</title>
+  <link rel="alternate" hreflang="en" href="privacy.html">
+  <link rel="alternate" hreflang="ja" href="privacy-ja.html">
+  <link rel="icon" href="assets/icon.png?v=fa81c34">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header"><div class="wrap header-inner">
+    <a href="ja.html">SpareDeckOSC · 製品ページ</a>
+    <a class="languages" href="privacy.html" hreflang="en" lang="en">English</a>
+  </div></header>
+  <main class="policy">
+    <h1>プライバシーポリシー</h1>
+    <p><time datetime="2026-12-10">施行日　2026年12月10日</time></p>
+    <p>SpareDeckOSC（iPhone・iPad用）とSpareDeckOSC Bridge（Mac用）は、利用者が選んだ機器やソフトウェアを操作するためのアプリです。アカウント登録は不要です。開発者は、操作メッセージ、端末識別子、プリセット、設定を収集するサーバーを運用していません。両アプリとも、広告・第三者のアクセス解析SDKは使用していません。</p>
+    <section><h2>操作データの送受信先</h2>
+      <p>UDPモードでは、設定したIPアドレスとポートに、OSC名、操作子の番号、値やボタンの状態、操作モードを送ります。受信先には送信元のネットワークアドレスが伝わります。アプリは設定した受信ポートでフィードバックを受け付け、現在値の問い合わせには、設定済みの送信先へ操作モード、フェーダー値、トグル状態を返します。</p>
+      <p>USBモードでは、接続先のMacが通信設定と操作メッセージを受け取ります。BridgeはUSB端末の識別子で各端末を区別し、指定先へOSCを中継するか、Mac上の仮想MIDIソースにノートやコントロールチェンジを出力します。MIDIソフトには、OSC名と端末識別子の末尾を含む入力名が表示されます。受信後の記録や転送は受信先の設定によります。</p>
+      <p>送信先はアプリの設定で変更できます。USB通信はBridgeを終了するかケーブルを抜くと停止します。ローカルネットワークへのアクセス許可は端末のプライバシー設定で取り消せます。</p>
+    </section>
+    <section><h2>端末への保存と削除</h2>
+      <p>iOSアプリは、次回も使えるように通信設定、操作子の名前と色、操作モード、触覚設定、プリセット、フェーダー値、トグル状態を端末内に保存します。OSCモニターには直近の送受信メッセージと時刻が表示されます。Bridgeは選択した出力方式をMacに保存します。動作診断用のシステムログには、接続状態、端末識別子、IPアドレス、ポート、エラーが記録されることがあります。</p>
+      <p>プリセットは「設定」→「プリセット」から個別に削除できます。iOSアプリの設定や操作値をまとめて消すには、端末で「アプリを削除」を選びます。MacのBridge設定は、Bridgeを終了してからターミナルで <code>defaults delete net.2bit.Fader8.Bridge</code> を実行すると削除できます。システムログとバックアップはOSが別途管理します。開発者のサーバーに削除対象となる操作データのコピーはありません。</p>
+    </section>
+    <section><h2>プリセットの共有</h2>
+      <p>書き出すJSONファイルには、プリセット名、操作子の名前と色、OSC名、送信先アドレス、ポートなどの表示・通信設定が含まれます。共有シートで保存先、アプリ、相手を選ぶのは利用者です。取り込み時は選択したファイルを読み込みます。書き出したコピーは保存先で削除してください。共有後のコピーは受け取った相手が管理します。</p>
+    </section>
+    <section><h2>購入とベータテスト</h2>
+      <p>USB機能の購入と復元はAppleが処理します。アプリはStoreKitを使って端末上で購入権利を確認します。開発者がアプリからカード情報を受け取ることはありません。アプリを削除した後も、購入履歴はAppleが管理します。<a href="https://www.apple.com/legal/privacy/data/ja/app-store/">App Storeとプライバシー</a></p>
+      <p>TestFlightのベータテストに参加すると、アプリ改善のため、テスター情報、利用状況、クラッシュレポート、提出したフィードバックがAppleから開発者に提供される場合があります。テストへの参加はTestFlightから終了できます。<a href="https://testflight.apple.com/">AppleのTestFlightガイド</a></p>
+    </section>
+    <section><h2>お問い合わせ・削除のご依頼</h2>
+      <p>プライバシーに関するご質問や、サポートへ送った情報の削除依頼は、開発者の石井通人（ISHII 2bit）までメールでご連絡ください。開発者は、送信元アドレス、本文、任意で添付されたファイルを受け取り、ご依頼に対応するために使用します。ご質問にプリセットや端末識別子、ログの添付は不要です。<a href="mailto:i@2bit.jp">i@2bit.jp</a></p>
+    </section>
+  </main>
+</body>
+</html>
